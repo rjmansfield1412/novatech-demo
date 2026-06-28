@@ -97,6 +97,10 @@
     display: flex;
   }
 
+  .nav {
+    position: static;
+  }
+
   .nav__menu {
     position: absolute;
     top: 100%;
