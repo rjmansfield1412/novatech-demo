@@ -72,3 +72,191 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ── Pricing Section ──────────────────────────────── */
+
+.pricing {
+  background: var(--color-secondary-50);
+  padding: var(--spacing-20) 0;
+}
+
+.pricing__container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+.pricing__heading {
+  text-align: center;
+  color: var(--color-secondary-900);
+  margin-bottom: var(--spacing-3);
+}
+
+.pricing__subheading {
+  text-align: center;
+  color: var(--color-secondary-500);
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--spacing-12);
+}
+
+.pricing__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-8);
+  align-items: start;
+}
+
+/* ── Pricing Card ─────────────────────────────────── */
+
+.pricing-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid var(--color-secondary-200);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+
+.pricing-card:hover {
+  box-shadow: var(--shadow-xl);
+  transform: translateY(-2px);
+}
+
+.pricing-card--featured {
+  border-color: var(--color-primary-500);
+  box-shadow: var(--shadow-lg);
+}
+
+.pricing-card--featured:hover {
+  box-shadow: 0 25px 35px -5px rgb(59 130 246 / 0.2), 0 10px 15px -5px rgb(59 130 246 / 0.1);
+}
+
+.pricing-card__badge {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-primary-600);
+  color: #ffffff;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: var(--spacing-1) var(--spacing-4);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  white-space: nowrap;
+}
+
+.pricing-card__header {
+  padding-top: var(--spacing-4);
+}
+
+.pricing-card--featured .pricing-card__header {
+  padding-top: var(--spacing-6);
+}
+
+.pricing-card__name {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-secondary-900);
+  margin-bottom: var(--spacing-3);
+}
+
+.pricing-card__price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-1);
+  margin-bottom: var(--spacing-2);
+}
+
+.pricing-card__currency {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-secondary-500);
+}
+
+.pricing-card__amount {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-secondary-900);
+  line-height: var(--line-height-tight);
+}
+
+.pricing-card__price--custom .pricing-card__amount {
+  font-size: var(--font-size-3xl);
+}
+
+.pricing-card__period {
+  font-size: var(--font-size-base);
+  color: var(--color-secondary-500);
+}
+
+.pricing-card__tagline {
+  font-size: var(--font-size-sm);
+  color: var(--color-secondary-500);
+  margin: 0;
+}
+
+.pricing-card__features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  flex: 1;
+}
+
+.pricing-card__features li {
+  position: relative;
+  padding-left: var(--spacing-6);
+  color: var(--color-secondary-700);
+  font-size: var(--font-size-sm);
+}
+
+.pricing-card__features li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--color-success-500);
+  font-weight: var(--font-weight-bold);
+}
+
+.pricing-card--featured .pricing-card__features li::before {
+  color: var(--color-primary-500);
+}
+
+.pricing-card__footer {
+  margin-top: auto;
+}
+
+.btn--full {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+@media (max-width: 1024px) {
+  .pricing__grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .pricing-card--featured {
+    order: -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .pricing {
+    padding: var(--spacing-12) 0;
+  }
+
+  .pricing-card {
+    padding: var(--spacing-6);
+  }
+}
